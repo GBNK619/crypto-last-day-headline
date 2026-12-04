@@ -1,11 +1,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const LINE: string = "Crypto's last day ended not with a crash, but with a shrug: the charts flatlined, the miners kept digging, and the blockchain never got the memo.";
 
 const baseDir: string = dirname(fileURLToPath(import.meta.url));
-const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const rawOutputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const outputDir: string = isAbsolute(rawOutputDir) ? rawOutputDir : resolve(baseDir, rawOutputDir);
 const outputPath: string = join(outputDir, "entry.txt");
 
 mkdirSync(outputDir, { recursive: true });
